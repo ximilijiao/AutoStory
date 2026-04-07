@@ -1,0 +1,124 @@
+BASIC_MODEL:
+  base_url: https://ark.cn-beijing.volces.com/api/v3
+  api_key: 2876116d-3dc4-4cfe-b630-f60e8627f4e2
+  model: deepseek-v3-250324
+
+agent:
+  use_db: false
+  heartbeat:
+    enable: true
+    interval: 60
+  msg_cache_expire: 3600
+
+llm:
+  - model: deepseek-v3-250324
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    api_key: 2876116d-3dc4-4cfe-b630-f60e8627f4e2
+  - model: deepseek-v3-1-250821
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    api_key: 2876116d-3dc4-4cfe-b630-f60e8627f4e2
+  - model: kimi-k2-250905
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    api_key: 2876116d-3dc4-4cfe-b630-f60e8627f4e2
+  - model: doubao-seed-1-6-251015
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    api_key: 2876116d-3dc4-4cfe-b630-f60e8627f4e2
+  - model: doubao-seed-1-6-thinking-250715
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    api_key: 2876116d-3dc4-4cfe-b630-f60e8627f4e2
+  # for aliyun
+  - model: qwen3-coder-480b-a35b-instruct
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api_key: sk-e55ed9400a2d44389528ac534e949eb6
+  - model: qwen3-max
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api_key: sk-e55ed9400a2d44389528ac534e949eb6
+db:
+  enable: false
+  type: mysql
+  host: 10.0.31.26
+  port: 3309
+  user: root
+  password: root123
+  database: sag_flow
+  charset: utf8mb4
+db_coze:
+  enable: true
+  type: mysql
+  host: 10.0.31.15
+  port: 32876
+  user: root
+  password: root
+  database: opencoze
+  charset: utf8mb4
+
+redis:
+  enable: true
+  host: 10.0.31.124
+  # sentinel:
+  #   - redis-sentinel-0.redis-sentinel-headless.ske.svc.cluster.local
+  #   - redis-sentinel-1.redis-sentinel-headless.ske.svc.cluster.local
+  #   - redis-sentinel-2.redis-sentinel-headless.ske.svc.cluster.local
+  # port: 26379
+  port: 6379
+  db: 0
+  master: mymaster
+  max_connections: 5000
+  default_ttl: 4320
+  socket_timeout: 3
+  socket_keepalive: true
+  health_check_interval: 30
+  refresh_on_read: true
+  retry_on_timeout: true
+
+minio:
+  user: admin
+  password: SugonMinio2024_pro
+  host: ksoss.scnet.cn
+  port: 9000
+  bucket: test
+slurm:
+  cpu_per_node: 4
+  site_code: "sacp"
+  cpu_per_node_limit: 16
+  node_limit: 1
+  time_limit: 5h
+  user_job_limit: 2
+  sbatch_error_analysis_dataset_ids: "4556c878614811f0808db664a8e86d45"
+  comment: False
+  bio_cpu_per_node: 8
+
+aitool_image:
+  tool-init: "image.ac.com:5000/k8s/library/busybox:1.31.1"
+  tool-default: "image.ac.com:5000/k8s/sag-aitool-code-exec:v1.0.4-d7e837bd"
+  tool-biomni: "image.ac.com:5000/k8s/sag-aitool-biomni:v0.0.4-test"
+
+bioinformatics:
+  soft_dir: "/data/software/apps/sag-tool/bioinformatics"
+  python_path: "/usr/bin/python3"
+  scripts_path: "/opt/libs/bioinformatics//bioagent_workflow/main.py"
+
+
+k8s_client:
+  no_proxy: true
+
+k8s_client_default:
+  enable_proxy: true
+  host: "https://ksk8sapi.scnet.cn:56443"
+  token: "eyJhbGciOiJSUzI1NiIsImtpZCI6IndueF8wdWNQcS1BYVZXZU0wM001aGF5T1lQcDdkS3FuaXFNbGJHbzJHeTQifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJzYWctdG9vbC10b2tlbiIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50Lm5hbWUiOiJzYWctdG9vbCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6IjU2OWViNGY5LTNmNTctNDg2ZC1hNmQ4LWY4NGZkNTMzOWY5YiIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDprdWJlLXN5c3RlbTpzYWctdG9vbCJ9.AXlvpLA0R_4UyWpgIwiYnU0TNaYrJoJiaDjTrEtuMJMdtppGZ2_9j6KJGwu_Uum24ubFKlx7vn27qyV8dIlFwH0Yuzsg_m-VQdKkzbTHiZfvgMx5ErATapE-8rBbISg0wpeZ5-zrWqksQeAafTFyyY0DmhJ141yYgCTukI4r58G4H7vIfs_8hbQmOjQFqbx8NQYavnkayIRgf666MjXPO_jFWoDr0qquWCBlJFgXAyWZJjYaWRGY374QhPbx7qTtcFAA5eLA1NEaJ9s9uojv0hp8iRKcD_I2MKShB4CUTxxIyhoNa1Pf3fzMLF4K64srNB2AiQn8vwbC4iThQFmX5A"
+
+env:
+  vaspkit_path: "/opt/libs/materials_chemistry/workflow/enviroments/mat/vasp/bin/vaspkit"
+  queue_messages: "限免队列单个作业最多可使用4核心，请勿超出。"
+  limited_queue_name: "agent001" # 队列名称
+  limited_resource_id: "agent001" # 限免的资源id
+  is_limit_free_queue: True # 是否只开放免费队列，true表示只开放免费队列
+  conversation_turns: 3 #general 多轮会话轮数控制
+
+command:
+  python: "/usr/bin/python3"
+
+acx:
+  gateway_url: "http://10.0.31.27:30723"
+  gateway_access_token: "EMsuBwziySGskZlgjWwxJO3qpbUHmuwH"
+  enable_ks_prod_config: True
